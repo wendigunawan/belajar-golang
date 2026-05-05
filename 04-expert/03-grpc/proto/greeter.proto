@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package greeter;
+
+option go_package = "belajar-golang/expert/03-grpc/proto";
+
+// Greeter menyediakan berbagai jenis RPC untuk demonstrasi gRPC
+service Greeter {
+  // Unary RPC — satu request, satu response
+  rpc SayHello (HelloRequest) returns (HelloReply);
+
+  // Server-streaming RPC — satu request, banyak response
+  rpc SayHelloStream (HelloRequest) returns (stream HelloReply);
+
+  // Client-streaming RPC — banyak request, satu response
+  rpc RecordGreetings (stream HelloRequest) returns (GreetingSummary);
+
+  // Bidirectional streaming RPC — banyak request, banyak response
+  rpc Chat (stream ChatMessage) returns (stream ChatMessage);
+}
+
+message HelloRequest {
+  string name = 1;
+  int32  repeat = 2;  // untuk streaming: berapa kali dikirim
+}
+
+message HelloReply {
+  string message = 1;
+  int64  timestamp = 2;
+}
+
+message GreetingSummary {
+  int32  total_received = 1;
+  repeated string names = 2;
+}
+
+message ChatMessage {
+  string sender  = 1;
+  string content = 2;
+  int64  timestamp = 3;
+}

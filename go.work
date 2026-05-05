@@ -1,0 +1,8 @@
+go 1.22
+
+use (
+	./01-beginner
+	./02-intermediate
+	./03-advanced
+	./04-expert
+)
